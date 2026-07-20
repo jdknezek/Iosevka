@@ -4,8 +4,7 @@ desc                = "SF Mono Style"
 snapshotFamily      = "Iosefka Mono"
 
 [buildPlans.IosefkaMono.variants.design]
-# one                       = "base" # SF Mono style
-one                       = "no-base" # Better differentiation between "l"
+one                       = "base"
 two                       = "straight-neck-serifless"
 five                      = "oblique-arched-serifless"
 eight                     = "two-circles"

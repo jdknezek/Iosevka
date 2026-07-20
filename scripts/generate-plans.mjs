@@ -107,6 +107,12 @@ for (const [key, plan] of Object.entries(pbp.buildPlans)) {
 			menu: 5,
 			css: 'normal',
 		},
+		// For macOS, where extended is a little too wide
+		SemiExtended: {
+			shape: 548,
+			menu: 6,
+			css: 'semi-expanded',
+		},
 		Extended: {
 			shape: 600,
 			menu: 7,
