@@ -56,35 +56,46 @@ async function importPlans (file_name, families) {
 
 	const base = Object.values(TOML.parse(await readFile(`scripts/plans/${file_name}.toml`)).buildPlans)[0];
 
-	const mono_collect_plans = [];
+	for (const os of ['Win', 'Mac']) {
+		const mono_collect_plans = [];
 
-	const spacings = ['', 'term', 'fixed', 'quasi-proportional'];
-	for (let i = 0; i < families.length; i++) {
-		const plan = structuredClone(base);
-		const family = families[i];
-		const key = family.replace(/ /g, '');
-		const spacing = spacings[i];
+		const spacings = ['', 'term', 'fixed', 'quasi-proportional'];
+		for (let i = 0; i < families.length; i++) {
+			const plan = structuredClone(base);
+			const family = families[i];
+			const key = family.replace(/ /g, '') + os;
+			const spacing = spacings[i];
 
-		if (i === 0) {
-			pbp.collectPlans[key] = {
-				release: true,
-				from: mono_collect_plans
-			};
-		}
+			if (i === 0) {
+				pbp.collectPlans[key] = {
+					release: true,
+					from: mono_collect_plans
+				};
+			}
 
-		plan.family = family;
-		if (spacing) plan.spacing = spacing;
+			plan.family = family;
+			// plan.snapshotFamily += ` ${os}`;
+			if (spacing) plan.spacing = spacing;
 
-		pbp.buildPlans[key] = plan;
+			pbp.buildPlans[key] = plan;
 
-		if (spacing !== 'quasi-porportional') {
-			mono_collect_plans.push(key);
-		} else {
-			// Quasi-proportional get their own collect plan
-			pbp.collectPlans[key] = {
-				release: true,
-				from: [key],
-			};
+			if (spacing !== 'quasi-porportional') {
+				plan.widths = {
+					Normal: {
+						shape: os === 'Win' ? 600 : 547, // 600 is too wide on macOS; 547 is the next hand-tuned breakpoint
+						menu: 5,
+						css: 'normal',
+					},
+				};
+
+				mono_collect_plans.push(key);
+			} else {
+				// Quasi-proportional get their own collect plan
+				pbp.collectPlans[key] = {
+					release: true,
+					from: [key],
+				};
+			}
 		}
 	}
 }
@@ -99,26 +110,6 @@ await Promise.all([
 // Set standard options for all plans
 for (const [key, plan] of Object.entries(pbp.buildPlans)) {
 	plan.buildTextureFeature = true;
-
-	// Use the same widths for all spacings
-	plan.widths = {
-		Normal: {
-			shape: 500,
-			menu: 5,
-			css: 'normal',
-		},
-		// For macOS, where extended is a little too wide
-		SemiExtended: {
-			shape: 548,
-			menu: 6,
-			css: 'semi-expanded',
-		},
-		Extended: {
-			shape: 600,
-			menu: 7,
-			css: 'expanded',
-		},
-	};
 
 	if (!key.endsWith('Txtr')) {
 		plan.noCvSs = true;
