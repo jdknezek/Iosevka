@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-npm run build -- --jCmd=12 \
+npm run build -- \
 	super-ttc::IosevkaTxtr \
 	super-ttc::IosevkaAileTxtr \
 	super-ttc::IosevkaEtoileTxtr \

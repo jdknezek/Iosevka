@@ -4,7 +4,6 @@ description    = "JDK Style"
 snapshotFamily = "Iosevka JDK"
 
 [buildPlans.IosevkaJDK.variants.design]
-one                  = "base"
 two                  = "straight-neck-serifless"
 four                 = "closed-serifless"
 zero                 = "oval-tall-slashed"
