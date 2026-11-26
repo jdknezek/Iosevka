@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-npm run build -- \
+npm run build -- $* \
 	super-ttc::IosevkaTxtr \
 	super-ttc::IosevkaAileTxtr \
 	super-ttc::IosevkaEtoileTxtr \
-	super-ttc::IosevkaJDKWin super-ttc::IosevkaJDKMac
+	super-ttc::IosevkaJDK550 super-ttc::IosevkaJDK600
 	# super-ttc::Hypersevka \
 	# super-ttc::IosefkaMono \
 	# super-ttc::IosevkaSans \

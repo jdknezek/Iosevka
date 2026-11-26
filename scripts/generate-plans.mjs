@@ -56,14 +56,14 @@ async function importPlans (file_name, families) {
 
 	const base = Object.values(TOML.parse(await readFile(`scripts/plans/${file_name}.toml`)).buildPlans)[0];
 
-	for (const os of ['Win', 'Mac']) {
+	for (const shape of [550, 600]) {
 		const mono_collect_plans = [];
 
 		const spacings = ['', 'term', 'fixed', 'quasi-proportional'];
 		for (let i = 0; i < families.length; i++) {
 			const plan = structuredClone(base);
-			const family = families[i];
-			const key = family.replace(/ /g, '') + os;
+			const family = `${families[i]} ${shape}`;
+			const key = family.replace(/ /g, '');
 			const spacing = spacings[i];
 
 			if (i === 0) {
@@ -74,7 +74,7 @@ async function importPlans (file_name, families) {
 			}
 
 			plan.family = family;
-			// plan.snapshotFamily += ` ${os}`;
+			plan.snapshotFamily += ` ${shape}`;
 			if (spacing) plan.spacing = spacing;
 
 			pbp.buildPlans[key] = plan;
@@ -82,7 +82,7 @@ async function importPlans (file_name, families) {
 			if (spacing !== 'quasi-porportional') {
 				plan.widths = {
 					Normal: {
-						shape: os === 'Win' ? 600 : 547, // 600 is too wide on macOS; 547 is the next hand-tuned breakpoint
+						shape,
 						menu: 5,
 						css: 'normal',
 					},
